@@ -1,6 +1,11 @@
 """
 make_figures.py -- produce the two figures the rate claims need.
 
+NOTE: Figure 1 below is superseded.  The Figure 1 of the revised paper is
+produced by make_fig_ratesA.py; the PA-PEM panel drawn here belongs to the
+propagation-aware robust PEM section, which was removed in the revision.
+Only the Fig. 2 (bias identification) output of this script is used.
+
 Fig. 1  log-log error vs n for the two-stage estimator and PA-PEM, clean and
         5% contaminated, with fitted slopes and the predicted B_1 floor drawn
         as a horizontal line.  This is the visual counterpart of Table 3 and
