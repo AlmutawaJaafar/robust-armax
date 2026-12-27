@@ -130,3 +130,38 @@ used; everything else is simulated by the seeded generator in
 ## License
 
 MIT License.
+
+## Raw outputs
+
+The JSON files in this repository are the unedited outputs of the runs
+reported in the manuscript.
+
+| JSON | Produced by | Reported in |
+|---|---|---|
+| `results_all.json` | `rebuild_all.py` | Tables 3, 4, 5, 8, 9, 11 and Tables S1-S2 (keys T1-T9) |
+| `results_certified_v2.json` | `exp_certified_v2.py` | Table 6 |
+| `results_daisy.json` | `daisy_rebuild.py` | Table 10 |
+| `results_breakdown.json` | `breakdown_sweep.py` | Breakdown sweep, Section 9 |
+| `pi0_measurement.json` | `measure_pi0.py` | pi_0(M) = 0.413 and lambda_0 = 0.0787 |
+| `huber_scale_synth.json` | `huber_scale_rerun.py` | Huber-scale check, synthetic design |
+| `huber_scale_daisy_fixed.json` | `huber_scale_daisy2.py` | Huber-scale check, DaISy dryer |
+
+The remaining drivers print their results to standard output rather than to
+JSON: `order_select.py` (Table 1), `sweep_ma_radius.py` (Table 7),
+`sweep_ball_radius.py`, `check_closure_ratio.py` and `v5_pruning_rules.py`.
+`make_fig_ratesA.py` and `make_figures.py` produce the two figures.
+
+### Notes on two entries that need explaining
+
+* `results_all.json` contains a method `PA-PEM`. It was carried in the
+  submitted version of the manuscript and was **removed in revision**, together
+  with the section that analysed it. The entry is retained here because these
+  files are unedited driver outputs.
+* `proposed_method.py` implements the **companion ARX manuscript's**
+  Algorithm II. It is the `ARX-only` baseline of Table 2, *not* Stage 1 of the
+  two-stage estimator of this paper; Stage 1 is in `robust_armax.py`. This is
+  why `ARX-only` does not degrade with contamination in Table 3.
+
+All runs use base seed 20260826, with one seed per replication reused across
+contamination levels, so that contamination is the only varying factor within
+a table.
